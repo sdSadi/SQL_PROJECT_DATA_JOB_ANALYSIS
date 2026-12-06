@@ -1,79 +1,33 @@
-This is my project based learning file following the [SQL tutorial](https://youtu.be/7mz73uXD9DA?si=Dnqus9YBNcBXJasQ) created by [Luke Barousse](https://youtube.com/@lukebarousse?si=5vj-rRsBrNusmdSC) on YouTube.
+# SQL Data Job Analysis
 
-# Introduction
-📊 Dive into the data job market! Focusing on data analyst roles, this project explores 💰 top-paying jobs, 🔥 in-demand skills, and 📈 where high demand meets high salary in data analytics.
+I built this project to learn SQL by working with a real dataset. I followed [Luke Barousse’s SQL tutorial](https://youtu.be/7mz73uXD9DA) and used the course’s job postings dataset to explore how salaries and skill requirements vary across data and technology roles.
 
-🔍 SQL queries? Check them out here: [project_sql folder](/project_sql/)
-# Background
-Driven by a quest to navigate the data analyst job market more effectively, this project was born from a desire to pinpoint top-paid and in-demand skills, streamlining others work to find optimal jobs.
+My goal was to get comfortable turning a question into a SQL query, joining the tables I needed, and interpreting the results.
 
-Data hails from my [SQL Course](https://lukebarousse.com/sql). It's packed with insights on job titles, salaries, locations, and essential skills.[span_1](start_span)[span_1](end_span)
+## What I explored
 
-### The questions I wanted to answer through my SQL queries were:
-1. What are the top-paying data analyst jobs?
-2. What skills are required for these top-paying jobs?
-3. What skills are most in demand for data analysts?
-4. Which skills are associated with higher salaries?
-5. What are the most optimal skills to learn?
-# Tools I used
-For my deep dive into the data analyst job market, I harnessed the power of several key tools:
-- **SQL**: The backbone of my analysis, allowing me to query the database and unearth critical insights.
-- **PostgreSQL**: The chosen database management system, ideal for handling the job posting data.
-- **Visual Studio Code**: My go-to for database management and executing SQL queries.
-- **Git & GitHub**: Essential for version control and sharing my SQL scripts and analysis, ensuring 
-collaboration and project tracking.
-# The Analysis
-Each query for this project aimed at investigating specific aspects of the data analyst job market.
-Here's how I apporached each question:
+| Query | What it looks at |
+| --- | --- |
+| [Top-paying jobs](project_sql/1_top_paying_jobs.sql) | The 10 highest-paying remote data analyst postings with a listed annual salary |
+| [Skills for top-paying jobs](project_sql/2_top_paying_job_skills.sql) | The skills listed in those high-paying data analyst postings |
+| [Most in-demand skills](project_sql/3_top_demanded_skills.sql) | The five most frequently listed skills in remote data analyst postings |
+| [Skills by average salary](project_sql/4_top_paying_skills.sql) | The average listed salary associated with each skill in UK software engineering postings |
+| [Demand and salary combined](project_sql/5_optimal_skills.sql) | Skills in remote data analyst postings ranked by salary and demand, with a minimum posting count |
 
-### 1. Top Paying Data Analyst Jobs
-To identify the highest-paying roles, I filtered data analyst positions by average yearly salary and location, focusing on remote jobs. This query highlights the high paying opportunities in the field.
-```sql
-SELECT
-    job_id,
-    job_title,
-    name AS company_name,
-    job_location,
-    job_schedule_type,
-    salary_year_avg,
-    job_posted_date::DATE
-FROM
-    job_postings_fact
-LEFT JOIN company_dim ON job_postings_fact.company_id = company_dim.company_id
-WHERE
-    job_title_short = 'Data Analyst' AND
-    job_location = 'Anywhere' AND
-    salary_year_avg IS NOT NULL
-ORDER BY
-    salary_year_avg DESC
-LIMIT 10;
-```
-Here's the breakdown of the top data analyst jobs in 2023:
-- **Wide Salary Range:** Top 10 paying data analyst roles span from $184,000 to $650,000, indicating significant salary potential in the field.
-- **Diverse Employers:** Companies like SmartAsset, Meta, and AT&T are among those offering high salaries, showing a broad interest across different industries.
-- **Job Title Variety:** There's a high diversity in job titles, from Data Analyst to Director of Analytics, reflecting varied roles and specializations within data analytics.
+## What I practised
 
-![Template Image](assets/image.png)
+- Joining job, company, and skill tables using `INNER JOIN` and `LEFT JOIN`.
+- Using `WHERE` to filter by role, location, remote work, and salary availability.
+- Using `GROUP BY`, `COUNT()`, and `AVG()` to compare skills across postings.
+- Using `HAVING` to filter grouped results by posting count.
+- Writing common table expressions (CTEs) to break longer queries into smaller steps.
 
-A template for how to add image.
-# What I Learned
-Throughout this adventure, I've turbocharged my SQL toolkit with some serious firepower:
+## Running the queries
 
-- **🧩 Complex Query Crafting:** Mastered the art of advanced SQL, merging tables like a pro and wielding WITH clauses for ninja-level temp table maneuvers.
-- **📊 Data Aggregation:** Got cozy with GROUP BY and turned aggregate functions like COUNT() and AVG() into my data-summarizing sidekicks.
-- **💡 Analytical Wizardry:** Leveled up my real-world puzzle-solving skills, turning questions into actionable, insightful SQL queries.
+The scripts use PostgreSQL and the dataset from [Luke Barousse’s SQL course](https://lukebarousse.com/sql). Load the course dataset into PostgreSQL, then open and run the scripts individually from the [`project_sql`](project_sql/) folder.
 
-# Conclusion
+Salary comparisons use listings that report an annual salary. Skill counts reflect the postings included by each query’s filters.
 
-### Insights
-From the analysis, several general insights emerged:
+## Credits
 
-1. **Top-Paying Data Analyst Jobs**: The highest-paying jobs for data analysts that allow remote work offer a wide range of salaries, the highest at $650,000!
-2. **Skills for Top-Paying Jobs**: High-paying data analyst jobs require advanced proficiency in SQL, suggesting it's a critical skill for earning a top salary.
-3. **Most In-Demand Skills**: SQL is also the most demanded skill in the data analyst job market, thus making it essential for job seekers.
-4. **Skills with Higher Salaries**: Specialized skills, such as SVN and Solidity, are associated with the highest average salaries, indicating a premium on niche expertise.
-5. **Optimal Skills for Job Market Value**: SQL leads in demand and offers for a high average salary, positioning it as one of the most optimal skills for data analysts to learn to maximize their market value.
-
-### Closing Thoughts
-
-This project enhanced my SQL skills and provided valuable insights into the data analyst job market. The findings from the analysis serve as a guide to prioritizing skill development and job search efforts. Aspiring data analysts can better position themselves in a competitive job market by focusing on high-demand, high-salary skills. This exploration highlights the importance of continuous learning and adaptation to emerging trends in the field of data analytics.
+This is a guided learning project based on [Luke Barousse’s SQL tutorial](https://youtu.be/7mz73uXD9DA). The tutorial provided the dataset and the original analysis exercises.
